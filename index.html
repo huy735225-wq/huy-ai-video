@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUY AI VIDEO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial;padding:18px}
+main{max-width:650px;margin:auto}
+header{text-align:center;padding:25px}
+.logo{font-size:35px;color:#8b7cff;font-weight:bold}
+h1{margin:8px}
+p{color:#aab3cc}
+section{background:#151d33;padding:18px;border-radius:16px;margin:15px 0}
+label{display:block;margin:12px 0 7px}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #354260;background:#0e1629;color:white;font-size:16px}
+textarea{height:75px}
+button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#775cff,#20bcd5);color:white;font-weight:bold;font-size:16px}
+.output{white-space:pre-wrap;line-height:1.6}
+h3{color:#8fdff0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">H</div>
+<h1>HUY AI VIDEO</h1>
+<p>Trợ lý sáng tạo video TikTok</p>
+</header>
+<section>
+<label>Chủ đề video</label>
+<input id="topic" placeholder="Nhập chủ đề video...">
+<label>Thời lượng</label>
+<select id="duration">
+<option>30 giây</option>
+<option selected>1 phút</option>
+<option>1 phút 30 giây</option>
+<option>3 phút</option>
+<option>5 phút</option>
+</select>
+<label>Phong cách</label>
+<select id="style">
+<option>Tự nhiên, gần gũi</option>
+<option>Hài hước</option>
+<option>Kể chuyện cuốn hút</option>
+<option>Giới thiệu dịch vụ</option>
+<option>Giáo dục</option>
+</select>
+<label>Yêu cầu thêm</label>
+<textarea id="notes" placeholder="Không bắt buộc..."></textarea>
+<button onclick="generate()">✨ TẠO KỊCH BẢN</button>
+</section>
+<section id="result" hidden>
+<h2>Kịch bản video</h2>
+<h3>Lời thoại</h3>
+<div id="script" class="output"></div>
+<h3>Phân cảnh</h3>
+<div id="scenes" class="output"></div>
+<h3>Caption</h3>
+<div id="caption" class="output"></div>
+<h3>Hashtag</h3>
+<div id="tags" class="output"></div>
+<button onclick="copyText()">SAO CHÉP KỊCH BẢN</button>
+</section>
+</main>
+<script>
+let all="";
+function generate(){
+let t=document.getElementById("topic").value.trim();
+if(!t){alert("Hãy nhập chủ đề!");return}
+let s=document.getElementById("style").value;
+let n=document.getElementById("notes").value;
+let opening=s==="Hài hước"?"Có ai từng gặp tình huống này chưa?":s==="Kể chuyện cuốn hút"?"Có một câu chuyện rất thú vị mà hôm nay mình muốn kể...":`Hôm nay mình sẽ chia sẻ với mọi người về ${t}.`;
+let script=`${opening}
+
+Đầu tiên, chúng ta hãy cùng tìm hiểu về ${t}. Đây là một chủ đề có nhiều điều đáng chú ý.
+
+Điều quan trọng nhất là hãy tìm hiểu kỹ nội dung, xem xét những điểm nổi bật và trải nghiệm thực tế. Tiếp theo, mình sẽ chia sẻ thêm những thông tin hữu ích để mọi người dễ hiểu hơn.
+
+${n}
+
+Nếu thấy video hữu ích, hãy để lại bình luận và theo dõi để xem những video tiếp theo nhé!`;
+let scenes=`Cảnh 1: Mở đầu thu hút người xem về ${t}.
+
+Cảnh 2: Hiển thị hình ảnh minh họa nội dung.
+
+Cảnh 3: Trình bày các ý chính, thay đổi góc quay và hình ảnh.
+
+Cảnh 4: Kết thúc bằng lời kêu gọi bình luận.`;
+let caption=`Cùng khám phá ${t} nhé! Bạn nghĩ sao?`;
+let tags=`#${t.replace(/\s/g,"")} #tiktok #xuhuong #fyp #HUYAI`;
+document.getElementById("script").textContent=script;
+document.getElementById("scenes").textContent=scenes;
+document.getElementById("caption").textContent=caption;
+document.getElementById("tags").textContent=tags;
+all=`LỜI THOẠI\n${script}\n\nPHÂN CẢNH\n${scenes}\n\nCAPTION\n${caption}\n\n${tags}`;
+document.getElementById("result").hidden=false;
+}
+function copyText(){
+navigator.clipboard.writeText(all).then(()=>alert("Đã sao chép!"));
+}
+</script>
+</body>
+</html>
